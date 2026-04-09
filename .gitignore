@@ -1,0 +1,72 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.pdb
+*.dSYM
+*.out
+
+# Build directories
+build/
+target/
+*.wasm
+.webkit-build/
+
+# Flutter specific
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.dart_tool/
+.idea/
+*.iml
+*.lock
+
+# Rust
+**/target/
+Cargo.lock
+
+# Go
+*.exe
+vendor/
+*.test
+*.out
+data/
+
+# IDE
+.vscode/
+.DS_Store
+*.swp
+*.swo
+*~
+.trail.*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Audio files (except samples)
+artifacts/*.wav
+!artifacts/manual-sample.wav
+!artifacts/verify-sample.wav
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Docker
+.dockerignore

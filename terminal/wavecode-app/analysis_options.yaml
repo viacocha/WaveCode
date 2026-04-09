@@ -1,0 +1,17 @@
+linter:
+  rules:
+    avoid_print: true
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_fields: true
+    prefer_final_locals: true
+    unnecessary_lambdas: true
+    use_super_parameters: true
+    always_use_package_imports: true
+
+analyzer:
+  exclude:
+    - build/**
+    - .dart_tool/**
+  errors:
+    invalid_annotation_target: ignore

@@ -1,0 +1,15 @@
+[package]
+name = "wavecode-ffi"
+version = "0.1.0"
+edition = "2021"
+license = "Proprietary"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+wavecode-crypto = { path = "../wavecode-crypto" }
+wavecode-codec = { path = "../wavecode-codec" }
+wavecode-channel = { path = "../wavecode-channel" }
+wavecode-acoustic = { path = "../wavecode-acoustic" }

@@ -1,0 +1,21 @@
+[workspace]
+members = [
+  "crates/wavecode-crypto",
+  "crates/wavecode-codec",
+  "crates/wavecode-channel",
+  "crates/wavecode-acoustic",
+  "crates/wavecode-ffi",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "Proprietary"
+authors = ["WaveCode Team"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

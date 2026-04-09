@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: wavecode-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wavecode
+      POSTGRES_USER: wavecode
+      POSTGRES_PASSWORD: wavecode123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../../../postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wavecode -d wavecode"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: wavecode-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - ../../../redis-data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+
+  minio:
+    image: minio/minio:latest
+    container_name: wavecode-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: wavecode
+      MINIO_ROOT_PASSWORD: wavecode123
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ../../../minio-data:/data
+    command: server /data --console-address ":9001"
+
+  createbuckets:
+    image: minio/mc:latest
+    container_name: wavecode-minio-init
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      /usr/bin/mc alias set local http://minio:9000 wavecode wavecode123;
+      /usr/bin/mc mb -p local/wavecode-audio || true;
+      /usr/bin/mc mb -p local/wavecode-archive || true;
+      exit 0;
+      "
+
+networks:
+  default:
+    name: wavecode-net
